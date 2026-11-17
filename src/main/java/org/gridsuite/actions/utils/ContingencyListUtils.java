@@ -7,7 +7,7 @@
 package org.gridsuite.actions.utils;
 
 import com.powsybl.contingency.*;
-import org.gridsuite.filter.identifierlistfilter.IdentifiableAttributes;
+import org.gridsuite.filter.dto.identifierlistfilter.IdentifiableAttributes;
 
 /**
  * @author Bassel El Cheikh <bassel.el-cheikh at rte-france.com>
@@ -53,6 +53,9 @@ public final class ContingencyListUtils {
             }
             case BUSBAR_SECTION -> {
                 return new BusbarSectionContingency(id.getId());
+            }
+            case SWITCH -> {
+                return new SwitchContingency(id.getId());
             }
             default -> throw new IllegalStateException("Unexpected value: " + id.getType());
         }
